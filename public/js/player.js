@@ -16,7 +16,8 @@ export function play(video) {
   dialog.showModal();
 }
 
-export const closePlayer = () => { if (dialog.open) dialog.close(); };
+const stop = () => $('player-frame').replaceChildren();
+export const closePlayer = () => { stop(); if (dialog.open) dialog.close(); };
 $('player-close').addEventListener('click', closePlayer);
 dialog.addEventListener('click', (e) => { if (e.target === dialog) closePlayer(); });
-dialog.addEventListener('close', () => $('player-frame').replaceChildren());
+dialog.addEventListener('close', stop); // Also covers the Escape key.

@@ -46,6 +46,12 @@ Everything is plain text in `public/data/`:
 
 After changing videos, run `npm run check:videos -- --write`.
 
+## Change the look
+
+Colours and subject themes are at the top of `public/css/style.css`. Icons are in
+`public/js/icons.js`. After changing icons, run `npm run build:art` to redraw the
+chalkboard backgrounds in `public/img/`. All artwork was drawn for this site.
+
 ## Checks
 
     npm test                 # every path through the site, plus the server
@@ -64,3 +70,10 @@ Run it, the video check and the link check at the start of each school year.
 - The site is for children. Before putting it online, read YouTube's rules for
   child-directed sites and India's data protection rules for children.
 - Fonts are Baloo 2 and Mukta by Ek Type, under the SIL Open Font License.
+
+## Hosting
+
+`netlify.toml` publishes `public/` on Netlify as a static site. Everything works
+there except live YouTube search, which needs `server.js`. To use live search
+online, run `npm start` on a host that supports Node.js, with `YOUTUBE_API_KEY`
+and `HOST=0.0.0.0` set.

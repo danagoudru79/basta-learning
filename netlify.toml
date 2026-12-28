@@ -1,0 +1,17 @@
+# Hosts the public/ folder as a static site. Live YouTube search needs server.js,
+# so on Netlify that request gets a fixed "off" answer.
+[build]
+  publish = "public"
+  command = ""
+
+[[redirects]]
+  from = "/api/videos"
+  to = "/live-search-off.json"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; img-src 'self' https://i.ytimg.com data:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"

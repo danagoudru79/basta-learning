@@ -1,12 +1,12 @@
 // Turns the data files into board > class > publisher > subject > topic.
-import { BOARDS, CLASSES } from './boards.js';
+import { BOARDS, CLASSES, STATE_CODES } from './boards.js';
 import { PUBLISHERS } from './publishers.js';
 import { SYLLABUS } from './syllabus.js';
 import { NCERT_BOOKS } from './ncert-books.js';
 import { VIDEOS } from './videos.js';
 import { VIDEO_META } from './video-meta.js';
 
-export { BOARDS, CLASSES };
+export { BOARDS, CLASSES, STATE_CODES };
 
 export const SUBJECTS = {
   'early-maths': 'Early Maths', maths: 'Mathematics', english: 'English', hindi: 'Hindi', world: 'World Around Me',
