@@ -73,7 +73,14 @@ Run it, the video check and the link check at the start of each school year.
 
 ## Hosting
 
-`netlify.toml` publishes `public/` on Netlify as a static site. Everything works
-there except live YouTube search, which needs `server.js`. To use live search
-online, run `npm start` on a host that supports Node.js, with `YOUTUBE_API_KEY`
-and `HOST=0.0.0.0` set.
+GitHub Pages serves the `gh-pages` branch, which holds only the contents of
+`public/`. To publish a new version after committing to `main`:
+
+    git push origin main
+    git subtree split --prefix public -b gh-pages
+    git push origin gh-pages
+
+`netlify.toml` does the same job on Netlify. Everything works on both except live
+YouTube search, which needs `server.js`. To use live search online, run
+`npm start` on a host that supports Node.js, with `YOUTUBE_API_KEY` and
+`HOST=0.0.0.0` set.
