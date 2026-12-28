@@ -84,3 +84,9 @@ GitHub Pages serves the `gh-pages` branch, which holds only the contents of
 YouTube search, which needs `server.js`. To use live search online, run
 `npm start` on a host that supports Node.js, with `YOUTUBE_API_KEY` and
 `HOST=0.0.0.0` set.
+
+Cloudflare Pages also works on its free plan. `public/_headers` and
+`public/_redirects` hold its settings. To publish there:
+
+    npx wrangler login
+    npx wrangler pages deploy public --project-name basta-learning --branch main
