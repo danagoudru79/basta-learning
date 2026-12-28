@@ -1,0 +1,14 @@
+{
+  "name": "basta",
+  "version": "1.0.0",
+  "description": "Trusted lessons and videos for every Indian school board, Nursery to Class 12",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "check:videos": "node scripts/check-videos.js",
+    "check:links": "node --use-system-ca scripts/check-links.js"
+  }
+}
