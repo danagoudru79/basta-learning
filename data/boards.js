@@ -46,3 +46,6 @@ export const CLASSES = [
     stage: i < 5 ? 'Primary' : i < 8 ? 'Middle' : i < 10 ? 'Secondary' : 'Senior secondary (10+2)',
   })),
 ];
+
+// Two-letter codes, as on vehicle number plates, shown beside each state.
+export const STATE_CODES = { ap: 'AP', assam: 'AS', bihar: 'BR', cg: 'CG', goa: 'GA', gujarat: 'GJ', haryana: 'HR', hp: 'HP', jk: 'JK', jharkhand: 'JH', karnataka: 'KA', kerala: 'KL', mp: 'MP', maharashtra: 'MH', manipur: 'MN', meghalaya: 'ML', mizoram: 'MZ', nagaland: 'NL', odisha: 'OD', punjab: 'PB', rajasthan: 'RJ', tn: 'TN', telangana: 'TG', tripura: 'TR', up: 'UP', uttarakhand: 'UK', wb: 'WB' };
