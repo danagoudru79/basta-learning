@@ -48,9 +48,16 @@ After changing videos, run `npm run check:videos -- --write`.
 
 ## Change the look
 
-Colours and subject themes are at the top of `public/css/style.css`. Icons are in
-`public/js/icons.js`. After changing icons, run `npm run build:art` to redraw the
-chalkboard backgrounds in `public/img/`. All artwork was drawn for this site.
+Colours and subject themes are at the top of `public/css/style.css`. All artwork was
+made for this site, so there is nothing to license:
+
+- 3D pictures: edit the models in `scripts/models.js`, then run
+  `npm run build:icons` (about a minute), or name a few: `npm run build:icons book globe`.
+- Subject backgrounds: edit `scripts/build-art.js`, then run `npm run build:art`.
+- Small flat signs such as arrows are in `public/js/icons.js`.
+
+After running the link and video checks, update the date and counts in
+`public/data/sources.js`; the "Sources" page shows them.
 
 ## Checks
 

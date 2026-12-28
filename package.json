@@ -4,12 +4,15 @@
   "description": "Trusted lessons and videos for every Indian school board, Nursery to Class 12",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
     "build:art": "node scripts/build-art.js",
     "check:videos": "node scripts/check-videos.js",
-    "check:links": "node --use-system-ca scripts/check-links.js"
+    "check:links": "node --use-system-ca scripts/check-links.js",
+    "build:icons": "node scripts/build-icons.js"
   }
 }
