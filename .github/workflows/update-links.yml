@@ -1,0 +1,32 @@
+# Every Monday: check all links and videos, then publish the result to GitHub Pages.
+name: Update links
+on:
+  schedule:
+    - cron: '30 1 * * 1' # 7:00 in India
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pages: write
+concurrency: update-links
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/update-links.js
+      - run: node --test
+      - name: Publish if anything changed
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git diff --quiet -- public/data/live.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update live links' -- public/data/live.json
+          git push origin main
+          git subtree split --prefix public -b gh-pages-new
+          git push origin gh-pages-new:gh-pages
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

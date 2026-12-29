@@ -99,6 +99,15 @@ const person = (shirt, skin, hair) => [part(rod(0, -.62, 0, 0, -.18, 0, .4, .3),
 const star = (r1, r2) => Array.from({ length: 10 }, (_, i) => { const a = PI / 2 + i * PI / 5, r = i & 1 ? r2 : r1; return [r * cos(a), r * sin(a)]; });
 const T = { ry: -28, rx: 8 };
 
+// Solid numerals for the class page.
+const DIGITS = {
+  0: [arc(0, 0, .36, .68, 0, 360, 28)], 1: [[[-.26, .42], [.06, .7], [.06, -.7]]], 2: [[...arc(0, .3, .36, .38, 165, -35, 14), [-.36, -.68], [.38, -.68]]],
+  3: [[...arc(-.02, .34, .34, .33, 150, -80, 14), ...arc(-.02, -.32, .4, .37, 80, -150, 16)]], 4: [[[.16, -.7], [.16, .7], [-.42, -.24], [.44, -.24]]], 5: [[[.34, .68], [-.26, .68], [-.32, .1], ...arc(-.02, -.26, .4, .42, 120, -145, 16)]],
+  6: [[...arc(.16, .0, .52, .68, 78, 180, 10), ...arc(0, -.3, .37, .38, 180, -180, 24)]], 7: [[[-.38, .68], [.38, .68], [-.08, -.7]]], 8: [arc(0, .34, .31, .33, 0, 360, 22), arc(0, -.33, .39, .37, 0, 360, 24)], 9: [[...arc(0, .3, .37, .38, 0, 360, 24), ...arc(-.16, 0, .52, .68, 0, -78, 10)]],
+};
+const HUES = [C.red, C.blue, C.green, C.gold, C.purple, C.teal];
+const numeral = (n) => { const ds = String(n).split(''), two = ds.length > 1; return place(ds.flatMap((d, i) => place(DIGITS[d].map((p) => part(stroke(p, .2, .15), HUES[(n - 1) % 6], .7)), { x: two ? (i ? .46 : -.5) : 0 })), { ry: -26, rx: 10, s: two ? .92 : 1.12 }); };
+
 export const MODELS = {
   bag: place([
     part(box(0, -.12, -.05, .72, .82, .36, .26), C.red), part(box(0, .3, .06, .74, .42, .36, .24), '#b9202e'), part(box(0, -.5, .36, .5, .3, .14, .1), '#e8505b'), part(box(0, -.52, .5, .3, .15, .02, .015), C.white),
@@ -172,11 +181,49 @@ export const MODELS = {
   ], { ry: -26, rx: 14, y: -.06, s: .95 }),
   play: place([part(box(0, 0, 0, .98, .7, .14, .13), C.red, .7), part(slab([[-.24, .36], [-.24, -.36], [.4, 0]], .14, .06, .04), C.white, .5)], { ry: -26, rx: 12 }),
   shield: place([part(slab([[0, .98], [.76, .7], [.74, 0], [.5, -.5], [0, -.95], [-.5, -.5], [-.74, 0], [-.76, .7]], 0, .12, .07), C.green, .7), ...place([part(stroke([[-.32, .04], [-.08, -.22], [.36, .32]], .06, .08), C.white)], { z: .15 })], { ry: -26, rx: 10 }),
+  file: place([part(slab([[-.66, -.92], [.66, -.92], [.66, .5], [.26, .92], [-.66, .92]], 0, .07, .04), C.white, .3), part(slab([[.26, .92], [.26, .5], [.66, .5]], .07, .03, .015), C.sky), part(box(0, -.62, .08, .67, .2, .05, .03), C.red), ...[.5, .24, -.02, -.24].map((y, i) => part(box(i ? 0 : -.22, y, .075, i ? .46 : .24, .045, .015, .01), i ? C.grey : C.ink))], { ry: -28, rx: 10 }),
+  clock: place([part(discZ(0, 0, 0, .92, .16, .08), C.blue, .8), part(discZ(0, 0, .14, .76, .05, .02), C.white), ...Array.from({ length: 12 }, (_, i) => { const a = i * PI / 6; return part(ball(.62 * cos(a), .62 * sin(a), .2, i % 3 ? .03 : .055), C.ink); }), part(rod(0, 0, .23, 0, .5, .23, .035), C.ink), part(rod(0, 0, .23, .34, -.18, .23, .045), C.red), part(ball(0, 0, .24, .07), C.gold, .9)], { ry: -26, rx: 8 }),
+  heart: place([part((x, y, z) => { const X = abs(x), Y = y + .72; const d = X + Y > 1 ? hypot(X - .25, Y - .75) - .3535 : Math.sqrt(Math.min(X * X + (Y - 1) ** 2, (X - .5 * Math.max(X + Y, 0)) ** 2 + (Y - .5 * Math.max(X + Y, 0)) ** 2)) * (X > Y ? 1 : -1); return (hypot(Math.max(d + .2, 0), z) - .26) * .85; }, C.red, .9)], { ry: -24, rx: 8, s: 1.45 }),
+  planet: place([part(ball(0, 0, 0, .62), (x, y) => (abs(y - .1) < .07 ? C.cream : abs(y + .2) < .1 ? '#e79c1c' : C.gold), .7), part((x, y, z) => { const h = hypot(x, z); return (hypot(max(abs(h - .92) - .13, 0), y) - .03); }, C.sky, .8), part(ball(.86, .7, -.2, .12), C.white)], { rx: 22, rz: -18, ry: 10 }),
+  gear: place([part(cut((x, y, z) => { const r = hypot(x, y), a = Math.atan2(y, x); return flat(r - .72 - .13 * clamp(cos(a * 8) * 2.4, -1, 1), z, .2, .05) * .7; }, discZ(0, 0, 0, .3, .5)), C.sky, .9), part(ringZ(0, 0, .16, .42, .05), C.white, .8)], { ry: -30, rx: 10 }),
+  thermometer: place([part(rod(0, -.45, 0, 0, .8, 0, .2), C.white, 1), part(ball(0, -.62, 0, .34), C.red, 1), part(rod(0, -.5, .14, 0, .3, .14, .08), C.red, .8), ...[-.1, .15, .4, .65].map((y) => part(box(.3, y, .05, .12, .03, .04, .015), C.ink))], { rz: -24, ry: -20, rx: 6 }),
+  battery: place([part(rod(0, 0, -.5, 0, 0, .5, .001), C.red), part(discY(0, -.08, 0, .46, .78, .06), (x, y) => (y > .3 ? C.gold : C.ink), .9), part(discY(0, .76, 0, .17, .1, .04), C.grey, .9), part(slab([[.08, .24], [-.24, -.2], [-.02, -.2], [-.08, -.6], [.24, -.1], [.02, -.1]], .47, .04, .01), C.white)].slice(1), { ry: -10, rx: 14, rz: -12 }),
+  dna: place([...Array.from({ length: 13 }, (_, i) => { const y = -.96 + i * .16, a = i * .52, x = .46 * cos(a), z = .46 * sin(a); return [part(ball(x, y, z, .125), C.blue, .8), part(ball(-x, y, -z, .125), C.red, .8), ...(i % 2 ? [] : [part(rod(x, y, z, -x, y, -z, .045), C.gold, .6)])]; }).flat()], { rz: -22, ry: 14, rx: 6 }),
+  trophy: place([part(lathe([[0, -.1], [.12, -.1], [.36, .12], [.52, .5], [.54, .86], [.46, .86], [.42, .5], [.26, .2], [0, .08]], .03), C.gold, 1), ...[-1, 1].map((k) => part(both(ringZ(.52 * k, .5, 0, .24, .055), (x) => .44 - x * k), C.gold, 1)), part(rod(0, -.1, 0, 0, -.5, 0, .1), C.gold, 1), part(discY(0, -.55, 0, .3, .06, .03), C.gold, 1), part(box(0, -.8, 0, .44, .2, .36, .04), C.wood), part(box(0, -.8, .36, .24, .09, .02, .01), C.cream)], { ry: -24, rx: 12 }),
+  plaque: place([part(box(0, 0, 0, .95, .95, .16, .3), C.blue, .8), part(box(0, 0, .13, .78, .78, .06, .22), C.white, .5)], { ry: -14, rx: 8 }),
+  bookgreen: place(book(C.green), { ry: 32, rx: 14 }), bookblue: place(book(C.blue), { ry: 32, rx: 14 }), bookpurple: place(book(C.purple), { ry: 32, rx: 14 }), bookteal: place(book(C.teal), { ry: 32, rx: 14 }), bookorange: place(book(C.orange, C.white), { ry: 32, rx: 14 }),
+  ...Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`n${i + 1}`, numeral(i + 1)])),
 };
 
-/** The home page picture: books, a globe and a flask standing on a table. */
-export const HERO = [
-  ...place(book(C.blue), { rx: -90, rz: 90, s: .95, x: -.1, y: -.77 }), ...place(book(C.green), { rx: -90, rz: 84, s: .9, x: -.05, y: -.31 }), ...place(book(C.red), { rx: -90, rz: 97, s: .84, x: -.12, y: .11 }),
-  ...place(cap, { y: .76, x: -.1, s: .86, ry: 14 }), ...place(globe, { x: 1.42, y: .07, z: .1, s: .98 }), ...place(flaskOf(C.purple), { x: -1.42, y: -.46, z: .35, s: .56 }),
-  ...place([...pencil(C.gold)], { ry: 72, s: .62, x: .72, y: -.89, z: 1.05 }), ...place(MODELS.blocks, { ry: 14, rx: -16, x: -1.02, y: -.78, z: 1.12, s: .24 }),
-];
+/* ---------- Scenes: the pictures behind each page heading ----------
+   Everything stands on the table, whose top is at y = -1.05. */
+/** A round display stand; returns the parts. Its top is at height top. */
+const stand = (x, z, r, top, color) => [part(discY(x, (top - 1.05) / 2, z, r, (top + 1.05) / 2, .05), color, .5)];
+const lying = (color, o) => place(book(color), { rx: -90, ...o });
+const scene = (parts, span, w, h, cy) => ({ parts: parts.flat(), span, w, h, cy });
+const small = (color, o) => place([...pencil(color)], { ry: 72, s: .62, ...o });
+
+/** Three models on stands and a small one in front. */
+const trio = ([a, as], [b, bs], [c, cs], [d, ca, cb, cc]) => scene([
+  stand(-1.62, -.2, .74, -.84, ca), place(MODELS[a], { x: -1.62, y: -.84 + .93 * as, z: -.2, s: as }),
+  stand(.05, -.35, .86, -.56, cb), place(MODELS[b], { x: .05, y: -.56 + .93 * bs, z: -.35, s: bs }),
+  stand(1.7, -.2, .74, -.78, cc), place(MODELS[c], { x: 1.7, y: -.78 + .93 * cs, z: -.2, s: cs }),
+  place(MODELS[d], { x: -.72, y: -.72, z: 1.0, s: .34 }),
+], 5.4, 1000, 580, -.02);
+
+export const SCENES = {
+  hero: scene([
+    lying(C.blue, { rz: 90, s: .95, x: -.1, y: -.77 }), lying(C.green, { rz: 84, s: .9, x: -.05, y: -.31 }), lying(C.red, { rz: 97, s: .84, x: -.12, y: .11 }),
+    place(cap, { y: .76, x: -.1, s: .86, ry: 14 }), stand(1.62, -.1, .66, -.62, C.gold), place(globe, { x: 1.62, y: .5, z: -.1, s: .98 }),
+    stand(-1.75, -.1, .62, -.8, C.teal), place(flaskOf(C.purple), { x: -1.75, y: -.18, z: -.1, s: .68 }),
+    small(C.gold, { x: .72, y: -.89, z: 1.05 }), place(MODELS.blocks, { ry: 14, rx: -16, x: -1.0, y: -.72, z: 1.1, s: .3 }),
+    place(MODELS.atom, { x: -1.55, y: 1.12, z: -.3, s: .42 }), place(MODELS.play, { x: 1.15, y: -.74, z: 1.05, s: .3, ry: 10 }),
+  ], 5.3, 1120, 720, .12),
+  school: trio(['openbook', .8], ['bag', 1.02], ['globe', .86], ['blocks', C.gold, C.teal, C.white]),
+  maths: trio(['blocks', .8], ['calculator', 1], ['compass', .86], ['chart', C.gold, C.white, C.red]),
+  science: trio(['microscope', .92], ['atom', 1], ['flask', .84], ['magnet', C.white, C.gold, C.sky]),
+  language: trio(['devanagari', .88], ['openbook', 1.12], ['letters', .88], ['pencil', C.gold, C.white, C.sky]),
+  social: trio(['monument', .92], ['globe', 1], ['map', .86], ['scales', C.white, C.gold, C.teal]),
+  commerce: trio(['briefcase', .86], ['chart', 1], ['coins', .84], ['target', C.gold, C.white, C.teal]),
+  computing: trio(['bulb', .84], ['monitor', 1.06], ['shield', .84], ['blocks', C.white, C.gold, C.sky]),
+};
